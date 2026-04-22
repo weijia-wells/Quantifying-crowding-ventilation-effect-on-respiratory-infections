@@ -35,7 +35,7 @@ clc; close all; clear;
 % ────────────────────────────────────────────────────────────────
 % Use relative path from current working directory.
 % Adjust if the script is moved to a different folder structure.
-parentPath = fullfile(fileparts(pwd), 'Source Data\Source Data_CFD');
+parentPath = fullfile(fileparts(pwd), 'Source Data_CFD');
 
 clean_zone_threshold_str = '001ppm_right';   % Clean zone threshold identifier (0.01 ppm, right zone)
 
