@@ -76,7 +76,7 @@ h_data(3:8) = plotEpidemiologicalData(datasets, colors_scatter, "norm_inc_unifor
 % Formatting
 ax = gca;
 ax.LineWidth = 2.5;
-ax.FontName = 'Calibri';
+ax.FontName = 'Arial';
 ax.FontSize = 26;
 ax.TickDir = "out";
 ax.TickLength = [0.015 0.03];
@@ -85,8 +85,8 @@ ax.YMinorTick = 'on';
 ax.YColor = 'k';
 
 yticks(0:0.2:1.0);
-xlabel('Spaciousness ($m^3$/person)', 'Interpreter', 'Latex', 'FontSize', 32, 'FontName', 'Calibri');
-ylabel('$C_f$-standardized incidence rate', 'Interpreter', 'Latex', 'FontSize', 30, 'FontName', 'Calibri');
+xlabel('Spaciousness ($m^3$/person)', 'Interpreter', 'Latex', 'FontSize', 32, 'FontName', 'Arial');
+ylabel('$C_f$-standardized incidence rate', 'Interpreter', 'Latex', 'FontSize', 30, 'FontName', 'Arial');
 
 % Dual y-axis trick: right axis shows normalized incidence scale
 yyaxis right;
@@ -95,7 +95,7 @@ ax.YMinorTick = 'on';
 ax.TickDir = "out";
 ax.Box = 'off';
 yticks(0:0.2:1.0);
-ylabel('Crowding factor ($C_f$)', 'Interpreter', 'Latex', 'FontSize', 30, 'FontName', 'Calibri');
+ylabel('Crowding factor ($C_f$)', 'Interpreter', 'Latex', 'FontSize', 30, 'FontName', 'Arial');
 
 % Legend – clean
 lgd = legend(h_data, {
@@ -108,12 +108,14 @@ lgd = legend(h_data, {
     'Leibowitz et al., 2021 (Prisons, COVID-19)';
     'Sun et al., 2011 (Dormitories, common cold)'}, ...
     'Interpreter', 'Latex', 'Location', 'best', ...
-    'FontName', 'Calibri', 'FontSize', 18, 'Box','off');
+    'FontName', 'Arial', 'FontSize', 18, 'Box','off');
 lgd.Position = [0.27, 0.52, 0.7, 0.42]; % [left  bottom  width  height]
 hold off;
 
+% % export Figure 2d to folder
+% print(gcf, '-dmeta', '-r300', 'Figure2_panel_d.emf');
 %% Figure S3 – plots in Supplementary Material S5
-figure('Position', [100, 100, 1100, 700], 'Color', 'w');
+figure('Position', [100, 100, 1100, 733], 'Color', 'w');
 hold on;
 
 % Color palette

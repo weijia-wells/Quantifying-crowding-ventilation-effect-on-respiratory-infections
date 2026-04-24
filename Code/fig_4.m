@@ -80,7 +80,7 @@ end
 
 % Formatting
 ax = gca;  
-ax.FontName = 'Times New Roman';  
+ax.FontName = 'Arial';  
 ax.FontSize = 20;                 
 ax.LineWidth = 2.0;               
 ax.XScale = 'log';
@@ -88,18 +88,17 @@ ax.YScale = 'log';
 xlim([1, 200]);
 ylim([5e-6, 1]);
 
-xlabel('Spaciousness (m^3/person)', 'FontSize', 28);
-ylabel('Intake fraction time (h)', 'FontSize', 28);
-legend(legend_handles, {'0.1 hr', '0.5 hr', '1.0 hr', '2.0 hr', '4.0 hr', '8.0 hr'}, ...
-    'FontName', 'Times New Roman', 'FontSize', 20, 'Box','off');
+xlabel('Spaciousness (m^3/person)', 'FontSize', 26);
+ylabel('Intake fraction time (h)', 'FontSize', 26);
+legend(legend_handles, {'0.1 h', '0.5 h', '1.0 h', '2.0 h', '4.0 h', '8.0 h'}, ...
+    'FontName', 'Arial', 'FontSize', 20, 'Box','off');
 
 % Clean log-axis tick labels
 convertLogTickLabels(1e-4);
 hold off;
 
 % % export Figure 4a to folder
-% exportgraphics(gcf, 'E:\OneDrive - The University Of Hong Kong\Research\Research\2021-2022\crowding\Submit\Nature Communication\Crowding data\Crowding figures\Fig.4a.png', 'Resolution', 330); % 330 dpi
-
+print(gcf, '-dmeta', '-r330', 'Fig.4a.emf');
 %% 3.2. Figure 4c: ASHRAE 62.1-2022 – qc vs Vp with linear fit
 figure('Position', [100, 100, 990, 660]);
 hold on; box on;
@@ -118,13 +117,13 @@ R2 = 1 - sum((y(valid) - polyval(p, x(valid))).^2) / sum((y(valid) - mean(y(vali
 plot(xfit, yfit, '--', 'Color', [0.3, 0.3, 0.3], 'LineWidth', 3.0);
 text(mean(xfit)*1, mean(yfit)*0.3, ...
     sprintf('$q_c = %.2fV_p + %.2f$\n$R^2 = %.2f$', p(1), p(2), R2), ...
-     'Interpreter', 'Latex', 'FontSize', 20, 'FontName', 'Times New Roman', ...
+     'Interpreter', 'Latex', 'FontSize', 20, 'FontName', 'Arial', ...
      'Color', [0.3, 0.3, 0.3], ...
      'HorizontalAlignment', 'center');  % 左对齐，确保两行符号对齐
 
 % Formatting
 ax = gca;
-ax.FontName = 'Times New Roman';
+ax.FontName = 'Arial';
 ax.FontSize = 20;                 
 ax.LineWidth = 2.0;
 ax.XScale = 'log';
@@ -132,8 +131,8 @@ ax.YMinorTick = "on";
 xlim([1, 200]);
 yticks(0:20:80);
 
-xlabel('Spaciousness (m^3/person)', 'FontSize', 28);
-ylabel('Clean air equivalent (L/s.p)', 'FontSize', 28);
+xlabel('Spaciousness (m^3/person)', 'FontSize', 26);
+ylabel('Clean air equivalent (L/s.p)', 'FontSize', 26);
 
 % Clean log-axis tick labels
 xt = xticks;  
@@ -141,8 +140,7 @@ xtl = arrayfun(@num2str, xt, 'UniformOutput', false);
 xticklabels(xtl); 
 
 % % export Figure 4c to folder
-% exportgraphics(gcf, 'E:\OneDrive - The University Of Hong Kong\Research\Research\2021-2022\crowding\Submit\Nature Communication\Crowding data\Crowding figures\Fig.4c.png', 'Resolution', 330); % 330 dpi
-
+print(gcf, '-dmeta', '-r330', 'Fig.4c.emf');
 %% 4.1 Figure 4b: ASHRAE 241-2024 – iFt vs Vp
 figure('Position', [100, 100, 990, 660], 'Color', 'w');
 hold on; box on;
@@ -151,7 +149,7 @@ scatter(ASHRAE_241.("Vp (m3/person)"), ASHRAE_241.iFt_qin01_h, 120, [255, 192, 0
 
 % Formatting
 ax = gca;
-ax.FontName = 'Times New Roman';
+ax.FontName = 'Arial';
 ax.FontSize = 20; 
 ax.LineWidth = 2.0; 
 ax.XScale = 'log';
@@ -159,15 +157,14 @@ ax.YScale = 'log';
 xlim([1, 200]);
 ylim([5e-6, 1]);
 
-xlabel('Spaciousness (m^3/person)', 'FontSize', 28);
-ylabel('Intake fraction time (h)', 'FontSize', 28);
+xlabel('Spaciousness (m^3/person)', 'FontSize', 26);
+ylabel('Intake fraction time (h)', 'FontSize', 26);
 
 % Clean log-axis tick labels
 convertLogTickLabels(1e-4);
 
 % % export Figure 4b to folder
-% exportgraphics(gcf, 'E:\OneDrive - The University Of Hong Kong\Research\Research\2021-2022\crowding\Submit\Nature Communication\Crowding data\Crowding figures\Fig.4b.png', 'Resolution', 330); % 330 dpi
-
+print(gcf, '-dmeta', '-r330', 'Fig.4b.emf');
 %% 4.2. Figure 4d: ASHRAE 241-2024 – qc vs Vp with linear fit
 figure('Position', [100, 100, 990, 660], 'Color', 'w');
 hold on; box on;
@@ -186,13 +183,13 @@ R2 = 1 - sum((y(valid) - polyval(p, x(valid))).^2) / sum((y(valid) - mean(y(vali
 plot(xfit, yfit, '--', 'Color', [0.3, 0.3, 0.3], 'LineWidth', 3.0);
 text(mean(xfit)*1, mean(yfit)*0.3, ...
     sprintf('$q_c = %.2fV_p + %.2f$\n$R^2 = %.2f$', p(1), p(2), R2), ...
-     'Interpreter', 'Latex', 'FontSize', 20, 'FontName', 'Times New Roman', ...
+     'Interpreter', 'Latex', 'FontSize', 20, 'FontName', 'Arial', ...
      'Color', [0.3, 0.3, 0.3], ...
      'HorizontalAlignment', 'center');
 
 % Formatting
 ax = gca;  
-ax.FontName = 'Times New Roman';  % Academic font
+ax.FontName = 'Arial';            % Academic font
 ax.FontSize = 20;                 % Base font size
 ax.LineWidth = 2.0;               % Axes border thickness
 ax.XScale = 'log';
@@ -201,8 +198,8 @@ xlim([1, 200]);
 ylim([0, 80]);
 yticks(0:20:80);
 
-xlabel('Spaciousness (m^3/person)', 'FontSize', 28);
-ylabel('Clean air equivalent (L/s.p)', 'FontSize', 28);
+xlabel('Spaciousness (m^3/person)', 'FontSize', 26);
+ylabel('Clean air equivalent (L/s.p)', 'FontSize', 26);
 
 % Clean log-axis tick labels
 xt = xticks; 
@@ -210,8 +207,7 @@ xtl = arrayfun(@num2str, xt, 'UniformOutput', false);
 xticklabels(xtl);
 
 % % export Figure 4d to folder
-% exportgraphics(gcf, 'E:\OneDrive - The University Of Hong Kong\Research\Research\2021-2022\crowding\Submit\Nature Communication\Crowding data\Crowding figures\Fig.4d.png', 'Resolution', 330); % 330 dpi
-
+print(gcf, '-dmeta', '-r330', 'Fig.4d.emf');
 %% ———————————————————————— Local functions ————————————————————————
 function [qin_s, iFt_s] = sampleInhalationAndiFt(row, Fm, Ff, ageGroups, nSamples)
     % Extract data
