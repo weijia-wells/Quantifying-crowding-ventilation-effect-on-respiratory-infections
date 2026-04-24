@@ -99,6 +99,7 @@ hold off;
 
 % % export Figure 4a to folder
 print(gcf, '-dmeta', '-r330', 'Fig.4a.emf');
+
 %% 3.2. Figure 4c: ASHRAE 62.1-2022 – qc vs Vp with linear fit
 figure('Position', [100, 100, 990, 660]);
 hold on; box on;
@@ -141,6 +142,7 @@ xticklabels(xtl);
 
 % % export Figure 4c to folder
 print(gcf, '-dmeta', '-r330', 'Fig.4c.emf');
+
 %% 4.1 Figure 4b: ASHRAE 241-2024 – iFt vs Vp
 figure('Position', [100, 100, 990, 660], 'Color', 'w');
 hold on; box on;
@@ -165,6 +167,7 @@ convertLogTickLabels(1e-4);
 
 % % export Figure 4b to folder
 print(gcf, '-dmeta', '-r330', 'Fig.4b.emf');
+
 %% 4.2. Figure 4d: ASHRAE 241-2024 – qc vs Vp with linear fit
 figure('Position', [100, 100, 990, 660], 'Color', 'w');
 hold on; box on;
@@ -208,6 +211,7 @@ xticklabels(xtl);
 
 % % export Figure 4d to folder
 print(gcf, '-dmeta', '-r330', 'Fig.4d.emf');
+
 %% ———————————————————————— Local functions ————————————————————————
 function [qin_s, iFt_s] = sampleInhalationAndiFt(row, Fm, Ff, ageGroups, nSamples)
     % Extract data
